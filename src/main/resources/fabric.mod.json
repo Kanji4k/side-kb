@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "sidekb",
+  "version": "${version}",
+  "name": "Sideways Knockback",
+  "description": "Players you hit slide sideways (client-side visual).",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.sidekb.SideKbClient"] },
+  "mixins": ["sidekb.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*" }
+}
