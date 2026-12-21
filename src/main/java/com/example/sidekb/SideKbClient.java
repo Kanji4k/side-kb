@@ -9,7 +9,6 @@ import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.ActionResult;
-import net.minecraft.util.math.Vec3d;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -64,8 +63,8 @@ public class SideKbClient implements ClientModInitializer {
 				if (!melee && le.squaredDistanceTo(client.player) < 2.0) continue; // ranged use but target adjacent: ignore
 
 				// attacker -> victim direction; slide along the attacker's right-hand side
-				Vec3d d = le.getPos().subtract(client.player.getPos());
-				double fx = d.x, fz = d.z, len = Math.sqrt(fx * fx + fz * fz);
+				double fx = le.getX() - client.player.getX(), fz = le.getZ() - client.player.getZ();
+				double len = Math.sqrt(fx * fx + fz * fz);
 				if (len < 1.0E-4) { // standing on top of each other: use look direction
 					float y = client.player.getYaw() * (float) (Math.PI / 180.0);
 					fx = -Math.sin(y); fz = Math.cos(y); len = 1;
